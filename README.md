@@ -3,7 +3,7 @@
 Personal AI & Full-Stack Engineer portfolio for **Abhay Rajpoot**, built with Next.js App Router, TypeScript, and Tailwind CSS v4.
 
 - **GitHub Pages:** [https://thegamma47.github.io](https://thegamma47.github.io)
-- **Vercel:** [https://abhayrajput47.vercel.app](https://abhayrajput47.vercel.app)
+- **Vercel:** [https://abhayrajpoot47.vercel.app](https://abhayrajpoot47.vercel.app)
 - **GitHub:** [https://github.com/thegamma47](https://github.com/thegamma47)
 - **LinkedIn:** [https://www.linkedin.com/in/abhayrajpoot7380/](https://www.linkedin.com/in/abhayrajpoot7380/)
 
