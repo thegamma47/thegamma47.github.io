@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" fill="#0b0b0c"/>
-  <rect x="2" y="2" width="60" height="60" stroke="#ece9e3" stroke-opacity="0.24" stroke-width="1.5"/>
-  <circle cx="50" cy="14" r="4" fill="#ff5a1f"/>
-  <text x="30" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="24" letter-spacing="-1" fill="#ece9e3">AR</text>
+  <rect width="64" height="64" rx="12" fill="#111213"/>
+  <rect x="2" y="2" width="60" height="60" rx="10" stroke="#2C2F32" stroke-width="2"/>
+  <text x="32" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="26" letter-spacing="-1" fill="#F1F1EF">AR</text>
 </svg>

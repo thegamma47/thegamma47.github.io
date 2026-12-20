@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import {
+  Hanken_Grotesk,
+  Inter,
+  JetBrains_Mono,
+  Source_Serif_4,
+} from "next/font/google";
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
-import { PROFILE } from "@/data/exhibition";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { PROFILE } from "@/data/portfolio";
 
-const archivo = Archivo({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-hanken",
   display: "swap",
-  axes: ["wdth"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -17,12 +29,42 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${PROFILE.name} — AI & Full-Stack Engineer`,
-    template: `%s · ${PROFILE.name}`,
+    template: `%s | ${PROFILE.name}`,
   },
-  description: PROFILE.subline,
+  description: PROFILE.intro,
+  authors: [{ name: PROFILE.name, url: PROFILE.github }],
+  keywords: [
+    "Abhay Rajpoot",
+    "AI Engineer",
+    "Full-Stack Developer",
+    "RAG",
+    "FastAPI",
+    "Python",
+    "MERN",
+    "Gautam Buddha University",
+    "DRDO Intern",
+    "Portfolio",
+  ],
+  openGraph: {
+    title: `${PROFILE.name} — AI & Full-Stack Engineer`,
+    description: PROFILE.intro,
+    url: PROFILE.domain,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROFILE.name} — AI & Full-Stack Engineer`,
+    description: PROFILE.intro,
+  },
 };
 
 export default function RootLayout({
@@ -33,10 +75,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+      className={`${hanken.variable} ${inter.variable} ${jetbrains.variable} ${sourceSerif.variable} dark`}
     >
-      <body className="min-h-screen bg-[#0b0b0c] text-[#ece9e3] selection:bg-[#ff5a1f] selection:text-[#0b0b0c]">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.remove('dark');}else{document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen flex flex-col bg-surface text-on-surface selection:bg-primary selection:text-on-primary">
+        <ThemeProvider>
+          <Navbar />
+          <main className="flex-1 pt-16">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
