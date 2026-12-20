@@ -443,32 +443,4 @@ export const ARCHIVE_PROJECTS: ArchiveProject[] = [
     githubUrl: "https://github.com/thegamma47/ai-research-agent",
     visualKind: "pipeline",
   },
-  {
-    slug: "namaste-react",
-    index: "07",
-    name: "Namaste React Architecture",
-    year: "2025",
-    domain: "Frontend & JS",
-    stack: ["React", "JavaScript", "HTML5", "CSS3"],
-    aspect: 1.2,
-    summary:
-      "Component-driven React UI builds exploring routing, custom hooks, state management, and responsive layouts.",
-    impact: "React component engineering",
-    githubUrl: "https://github.com/thegamma47/namaste-react",
-    visualKind: "radar",
-  },
-  {
-    slug: "js-tutorial",
-    index: "08",
-    name: "Core JavaScript & DSA Notes",
-    year: "2024",
-    domain: "Frontend & JS",
-    stack: ["JavaScript", "DSA", "OOP"],
-    aspect: 1.35,
-    summary:
-      "Hands-on JavaScript foundations covering closures, async event loops, OOP patterns, and algorithmic problem solving.",
-    impact: "Core JS & DSA reference",
-    githubUrl: "https://github.com/thegamma47/js-tutorial",
-    visualKind: "cli",
-  },
 ];
