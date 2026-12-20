@@ -1,21 +1,16 @@
-# saurabh.dev
+# Abhay Rajpoot (`thegamma47`)
 
-Personal developer portfolio for **Saurabh Rajpoot** (`Saurabh1616`), built with Next.js App Router, TypeScript, and Tailwind CSS v4.
+Personal AI & Full-Stack Engineer portfolio for **Abhay Rajpoot**, built with Next.js App Router, TypeScript, and Tailwind CSS v4.
 
-- **Vercel:** [https://saurabhcodes.vercel.app](https://saurabhcodes.vercel.app)
-- **GitHub Pages:** [https://saurabh1616.github.io](https://saurabh1616.github.io)
-- **Custom Domain (`is-a.dev`):** [https://saurabh1616.is-a.dev](https://saurabh1616.is-a.dev)
-- **GitHub:** [https://github.com/Saurabh1616](https://github.com/Saurabh1616)
+- **GitHub Pages:** [https://thegamma47.github.io](https://thegamma47.github.io)
+- **Vercel:** [https://abhayrajput47.vercel.app](https://abhayrajput47.vercel.app)
+- **GitHub:** [https://github.com/thegamma47](https://github.com/thegamma47)
+- **LinkedIn:** [https://www.linkedin.com/in/abhayrajpoot7380/](https://www.linkedin.com/in/abhayrajpoot7380/)
 
-## Customizing Your Content
+## Content & Architecture
 
-All personal details, metrics, tech stack, experience, articles, and GitHub projects live in a single typed file:
-
-- [`src/data/portfolio.ts`](src/data/portfolio.ts)
-
-Interactive showcase widgets for featured projects live in:
-
-- [`src/components/ProjectShowcaseWidgets.tsx`](src/components/ProjectShowcaseWidgets.tsx)
+- Portfolio profile, experience, projects & articles: [`src/data/portfolio.ts`](src/data/portfolio.ts)
+- Interactive project widgets: [`src/components/ProjectShowcaseWidgets.tsx`](src/components/ProjectShowcaseWidgets.tsx)
 
 ## Local Development
 
