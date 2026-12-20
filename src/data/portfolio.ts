@@ -1,3 +1,5 @@
+import syncedRepos from "./synced-repos.json";
+
 export interface ProjectItem {
   slug: string;
   name: string;
@@ -111,7 +113,7 @@ export const FOCUS_AREAS = [
   },
 ];
 
-export const PROJECTS: ProjectItem[] = [
+const CURATED_PROJECTS: ProjectItem[] = [
   {
     slug: "code-sentinel",
     name: "CodeSentinel: AI Code Review with RAG",
@@ -315,6 +317,62 @@ export const PROJECTS: ProjectItem[] = [
     featured: false,
     language: "JavaScript",
   },
+];
+
+interface SyncedRepo {
+  slug: string;
+  repoName: string;
+  name: string;
+  category: ProjectItem["category"];
+  shortDesc: string;
+  stack: string[];
+  githubUrl: string;
+  liveUrl?: string;
+  stars: number;
+  language: string;
+  pushedAt: string;
+}
+
+const SYNCED_LIST = syncedRepos as SyncedRepo[];
+const SYNCED_BY_URL = new Map(
+  SYNCED_LIST.map((r) => [r.githubUrl.toLowerCase(), r])
+);
+const CURATED_URLS = new Set(
+  CURATED_PROJECTS.map((p) => p.githubUrl.toLowerCase())
+);
+
+const AUTO_DISCOVERED_PROJECTS: ProjectItem[] = SYNCED_LIST.filter(
+  (r) => !CURATED_URLS.has(r.githubUrl.toLowerCase())
+).map((r) => ({
+  slug: r.slug,
+  name: r.name,
+  eyebrow: `${r.language.toUpperCase()} / GITHUB SYNC`,
+  category: r.category,
+  shortDesc: r.shortDesc,
+  longDesc: `${r.shortDesc} Automatically synced from github.com/thegamma47/${r.repoName}.`,
+  highlights: [
+    `Automatically discovered and synced from ${r.githubUrl}`,
+    `Primary language: ${r.language}${r.stars ? ` · ★ ${r.stars} GitHub stars` : ""}`,
+  ],
+  stack: r.stack.length ? r.stack : [r.language],
+  githubUrl: r.githubUrl,
+  ...(r.liveUrl ? { liveUrl: r.liveUrl } : {}),
+  featured: false,
+  stars: r.stars,
+  language: r.language,
+}));
+
+export const PROJECTS: ProjectItem[] = [
+  ...CURATED_PROJECTS.map((p) => {
+    const liveMatch = SYNCED_BY_URL.get(p.githubUrl.toLowerCase());
+    if (!liveMatch) return p;
+    return {
+      ...p,
+      stars: liveMatch.stars || p.stars,
+      liveUrl: liveMatch.liveUrl || p.liveUrl,
+    };
+  }),
+  ...AUTO_DISCOVERED_PROJECTS,
 ];
 
 export const ARTICLES = [

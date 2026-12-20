@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "code-sentinel",
+    "repoName": "code-sentinel",
+    "name": "Code Sentinel",
+    "category": "AI & RAG",
+    "shortDesc": "AI code review agent: paste a GitHub repo, get a senior-developer-style review (RAG + FastAPI + React)",
+    "stack": [
+      "TypeScript",
+      "Chromadb",
+      "Code Review",
+      "Llm",
+      "Mcp"
+    ],
+    "githubUrl": "https://github.com/thegamma47/code-sentinel",
+    "liveUrl": "https://code-sentinel-steel.vercel.app",
+    "stars": 1,
+    "language": "TypeScript",
+    "pushedAt": "2026-12-20T19:52:02Z"
+  },
+  {
+    "slug": "evallab",
+    "repoName": "evallab",
+    "name": "Evallab",
+    "category": "AI & RAG",
+    "shortDesc": "LLM eval playground: test prompts on 2 models side by side with exact-match scoring. MERN + Groq",
+    "stack": [
+      "JavaScript",
+      "Evaluation",
+      "Groq",
+      "Llm",
+      "Mern"
+    ],
+    "githubUrl": "https://github.com/thegamma47/evallab",
+    "liveUrl": "https://evallab-vercel.vercel.app",
+    "stars": 1,
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T19:22:31Z"
+  },
+  {
+    "slug": "mentora",
+    "repoName": "Mentora",
+    "name": "Mentora",
+    "category": "Agents & Tools",
+    "shortDesc": "Open-source TypeScript repository (Mentora) on GitHub.",
+    "stack": [
+      "TypeScript"
+    ],
+    "githubUrl": "https://github.com/thegamma47/Mentora",
+    "stars": 0,
+    "language": "TypeScript",
+    "pushedAt": "2026-07-31T22:34:27Z"
+  },
+  {
+    "slug": "ai-research-agent",
+    "repoName": "ai-research-agent",
+    "name": "Ai Research Agent",
+    "category": "AI & RAG",
+    "shortDesc": "Open-source JavaScript repository (ai-research-agent) on GitHub.",
+    "stack": [
+      "JavaScript"
+    ],
+    "githubUrl": "https://github.com/thegamma47/ai-research-agent",
+    "stars": 0,
+    "language": "JavaScript",
+    "pushedAt": "2026-03-08T11:02:01Z"
+  }
+]

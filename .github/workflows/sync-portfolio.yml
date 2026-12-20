@@ -1,0 +1,86 @@
+name: Daily GitHub Portfolio Sync Bot
+
+on:
+  schedule:
+    # Runs daily at 00:30 UTC (06:00 IST)
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Run GitHub repository sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: thegamma47
+        run: node scripts/sync-github.mjs
+
+      - name: Check for new or updated repos
+        id: diff
+        run: |
+          if git diff --quiet src/data/synced-repos.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.diff.outputs.changed == 'true'
+        run: npm ci
+
+      - name: Verify lint and static export build
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GITHUB_PAGES: "true"
+        run: |
+          npm run lint
+          npm run build
+          touch out/.nojekyll
+
+      - name: Commit and push synced repos to main
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/synced-repos.json
+          git commit -m "chore(sync): update projects from GitHub [bot]"
+          git push origin main
+
+      - name: Upload updated GitHub Pages artifact
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy-pages:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: sync-and-build
+    if: needs.sync-and-build.outputs.changed == 'true'
+    steps:
+      - name: Deploy synced portfolio to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
