@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0b0c;
+  --ink: #ece9e3;
+  --dim: rgba(236, 233, 227, 0.52);
+  --hair: rgba(236, 233, 227, 0.18);
+  --paper: #f3f3f0;
+  --paper-ink: #141414;
+  --paper-dim: rgba(20, 20, 20, 0.54);
+  --paper-hair: rgba(20, 20, 20, 0.14);
+  --orange: #ff5a1f;
+  --paper-grid: rgba(20, 20, 20, 0.065);
+  --dark-grid: rgba(236, 233, 227, 0.05);
+}
+
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-marquee: marquee var(--duration, 34s) linear infinite;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Archivo condensed heavy display (andreysol.in style) */
+.display-condensed {
+  font-family: var(--font-archivo), ui-sans-serif, sans-serif;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.lead-copy {
+  font-family: var(--font-archivo), ui-sans-serif, sans-serif;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+/* Difference blend HUD layer */
+.hud-diff {
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+/* 32x32 architectural graph paper (audreychoustudios.com style) */
+.graph-paper-light {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.graph-paper-dark {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--dark-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dark-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom 8-dot stepped CSS preloader (andreysol.in style) */
+@keyframes dot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-dots {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.loader-dots span {
+  position: absolute;
+  inset: 0;
+  animation: dot-spin 1.1s steps(8, end) infinite;
+}
+
+.loader-dots span::before {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: currentColor;
+  margin: 0 auto;
+  box-shadow:
+    9px 3.7px 0 0 rgba(236, 233, 227, 0.8),
+    12.5px 12.5px 0 0 rgba(236, 233, 227, 0.6),
+    9px 21.3px 0 0 rgba(236, 233, 227, 0.45),
+    0px 25px 0 0 rgba(236, 233, 227, 0.3),
+    -9px 21.3px 0 0 rgba(236, 233, 227, 0.2),
+    -12.5px 12.5px 0 0 rgba(236, 233, 227, 0.12),
+    -9px 3.7px 0 0 rgba(255, 90, 31, 0.95);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1.5rem)));
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration, 34s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-dots span,
+  .animate-marquee {
+    animation: none !important;
+  }
+}
