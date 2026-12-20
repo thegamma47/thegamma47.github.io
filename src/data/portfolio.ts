@@ -35,7 +35,7 @@ export const PROFILE = {
   email: "abhayrajput11104@gmail.com",
   github: "https://github.com/thegamma47",
   linkedin: "https://www.linkedin.com/in/abhayrajpoot7380/",
-  domain: "https://github.com/thegamma47/portfolio",
+  domain: "https://thegamma47.github.io",
   availability: "Seeking entry-level AI Engineer & Full-Stack roles",
 };
 
