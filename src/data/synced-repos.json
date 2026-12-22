@@ -1,5 +1,33 @@
 [
   {
+    "slug": "hide-in-hue",
+    "repoName": "Hide_In_Hue",
+    "name": "Hide In Hue",
+    "category": "Security & R&D",
+    "shortDesc": "Open-source Python repository (Hide_In_Hue) on GitHub.",
+    "stack": [
+      "Python"
+    ],
+    "githubUrl": "https://github.com/thegamma47/Hide_In_Hue",
+    "stars": 0,
+    "language": "Python",
+    "pushedAt": "2026-12-21T21:19:06Z"
+  },
+  {
+    "slug": "reviewshield-ai",
+    "repoName": "reviewshield-ai",
+    "name": "Reviewshield Ai",
+    "category": "AI & RAG",
+    "shortDesc": "Explainable AI detection of fake, generated, promotional and duplicate reviews",
+    "stack": [
+      "TypeScript"
+    ],
+    "githubUrl": "https://github.com/thegamma47/reviewshield-ai",
+    "stars": 0,
+    "language": "TypeScript",
+    "pushedAt": "2026-12-20T22:19:41Z"
+  },
+  {
     "slug": "beforeyoubuy",
     "repoName": "beforeyoubuy",
     "name": "Beforeyoubuy",
