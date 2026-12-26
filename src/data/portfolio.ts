@@ -257,6 +257,7 @@ const CURATED_PROJECTS: ProjectItem[] = [
     ],
     stack: ["Next.js", "TypeScript", "FastAPI", "Python"],
     githubUrl: "https://github.com/thegamma47/reviewshield-ai",
+    liveUrl: "https://reviewshield-ai-18rr.vercel.app",
     facts: [
       { value: "0.947", label: "F1 score on the public dataset's test reviews" },
       { value: "5.1%", label: "of genuine test reviews wrongly flagged" },
