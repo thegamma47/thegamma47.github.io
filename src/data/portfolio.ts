@@ -237,6 +237,7 @@ const CURATED_PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/thegamma47/beforeyoubuy",
     liveUrl: "https://buycost.vercel.app",
     tier: "selected",
+    onResume: true,
     language: "TypeScript",
   },
   {
@@ -252,22 +253,6 @@ const CURATED_PROJECTS: ProjectItem[] = [
     ],
     stack: ["Next.js", "TypeScript", "FastAPI", "Python"],
     githubUrl: "https://github.com/thegamma47/reviewshield-ai",
-    tier: "selected",
-    language: "TypeScript",
-  },
-  {
-    slug: "mentora",
-    name: "Mentora",
-    tagline: "A university assistant that answers in Hindi and English.",
-    shortDesc:
-      "Reads university notices and documents, scanned ones included, and answers student questions about courses, hostels, exams and fees. Built in a team of two.",
-    highlights: [
-      "Reads scanned PDFs and images of notices with OCR",
-      "Searches notices by meaning using Pinecone, then answers in plain language",
-      "Pulls tables, emails and phone numbers out of notices",
-    ],
-    stack: ["FastAPI", "React", "TypeScript", "Pinecone", "MongoDB", "Groq"],
-    githubUrl: "https://github.com/thegamma47/Mentora",
     tier: "selected",
     onResume: true,
     language: "TypeScript",
@@ -434,7 +419,7 @@ export const EXPERIENCE_TIMELINE = [
     description:
       "Undergraduate specialization in Artificial Intelligence, Deep Learning, Data Structures & Algorithms, and Applied Cryptography.",
     highlights: [
-      "Built and deployed CodeSentinel, Hide In Hue and EvalLab, and co-built the Mentora university chatbot.",
+      "Built CodeSentinel, Hide In Hue, EvalLab, BeforeYouBuy and ReviewShield AI.",
       "Certifications: Deep Learning Specialization & Meta Frontend Developer Certificate.",
       "Prior education: Class XII UP Board (70%, Jhansi 2021) · Class X CBSE (75%, Jhansi 2019).",
     ],

@@ -199,7 +199,7 @@ export default function HomePage() {
             See all projects
           </Link>
         </div>
-        <ul className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2">
+        <ul className="mt-10 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {selected.map((p) => (
             <li key={p.slug}>
               <h3 className="title-3">{p.name}</h3>

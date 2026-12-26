@@ -8,6 +8,7 @@ const IGNORED_REPOS = new Set([
   USERNAME.toLowerCase(),
   `${USERNAME.toLowerCase()}.github.io`,
   "portfolio",
+  "mentora",
 ]);
 
 async function fetchRepos() {

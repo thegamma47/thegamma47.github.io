@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Projects by Abhay Rajpoot: Hide In Hue, CodeSentinel, EvalLab, BeforeYouBuy, ReviewShield AI, Mentora and more.",
+    "Projects by Abhay Rajpoot: Hide In Hue, CodeSentinel, EvalLab, BeforeYouBuy, ReviewShield AI and more.",
 };
 
 export default function ProjectsPage() {

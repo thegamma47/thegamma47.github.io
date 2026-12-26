@@ -81,20 +81,6 @@
     "pushedAt": "2026-12-17T19:22:31Z"
   },
   {
-    "slug": "mentora",
-    "repoName": "Mentora",
-    "name": "Mentora",
-    "category": "Agents & Tools",
-    "shortDesc": "Open-source TypeScript repository (Mentora) on GitHub.",
-    "stack": [
-      "TypeScript"
-    ],
-    "githubUrl": "https://github.com/thegamma47/Mentora",
-    "stars": 0,
-    "language": "TypeScript",
-    "pushedAt": "2026-07-31T22:34:27Z"
-  },
-  {
     "slug": "ai-research-agent",
     "repoName": "ai-research-agent",
     "name": "Ai Research Agent",
