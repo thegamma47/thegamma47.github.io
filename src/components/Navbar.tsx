@@ -56,7 +56,7 @@ export function Navbar() {
             {isLight ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
           </button>
           <Link href="/contact" className="btn btn-main hidden min-h-11 px-4 sm:inline-flex">
-            Start a project
+            Get in touch
           </Link>
           <button
             type="button"
@@ -88,7 +88,7 @@ export function Navbar() {
             </Link>
           ))}
           <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-main mt-3 w-full">
-            Start a project
+            Get in touch
           </Link>
         </nav>
       )}

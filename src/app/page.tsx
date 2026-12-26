@@ -102,14 +102,14 @@ export default function HomePage() {
           <h1 className="title-1">I build web apps and AI tools, from idea to live site.</h1>
           <p className="lead mt-6 max-w-xl">
             I&apos;m {PROFILE.name}, a full-stack and AI developer in India. I design the
-            interface, write the backend, and put it online for you.
+            interface, write the backend, and put it online.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-main">
-              Start a project
-            </Link>
-            <Link href="#work" className="btn btn-line">
+            <Link href="#work" className="btn btn-main">
               See my work
+            </Link>
+            <Link href="/resume" className="btn btn-line">
+              View my resume
             </Link>
           </div>
           <p className="mt-6 text-on-surface-variant">{PROFILE.availability}.</p>
@@ -130,8 +130,92 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section id="services" className="wrap py-20 sm:py-28">
-        <h2 className="title-2">What I can do for you</h2>
+      <section className="wrap grid gap-12 py-20 sm:py-24 md:grid-cols-2 md:gap-16">
+        <div>
+          <h2 className="title-2">Hiring for your team?</h2>
+          <p className="mt-4 text-lg leading-relaxed text-on-surface-variant">
+            I&apos;m looking for a full-stack or AI engineering role. I have a B.Tech in Artificial
+            Intelligence, two internships, and products you can open and test today.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+            <Link href="/resume" className="link">
+              View my resume
+            </Link>
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="link">
+              LinkedIn
+            </a>
+            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="link">
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div>
+          <h2 className="title-2">Need something built?</h2>
+          <p className="mt-4 text-lg leading-relaxed text-on-surface-variant">
+            I take on freelance projects: new web apps, AI features, and fixes to code you already
+            have. You talk directly to the person writing it.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+            <Link href="#services" className="link">
+              See what I do
+            </Link>
+            <Link href="/contact" className="link">
+              Tell me about your project
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-outline-variant py-20 sm:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="title-2">Where I&apos;ve worked</h2>
+            <Link href="/resume" className="link mt-5 inline-block">
+              View my resume
+            </Link>
+          </div>
+          <ul className="space-y-10 lg:col-span-8">
+            {jobs.map((job) => (
+              <li key={job.organization}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="title-3">{job.organization}</h3>
+                  <p className="text-on-surface-variant">{job.period}</p>
+                </div>
+                <p className="mt-1">{job.role}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-on-surface-variant">
+                  {job.highlights[0]}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-outline-variant py-20 sm:py-24">
+        <div className="wrap">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="title-2">More projects</h2>
+          <Link href="/projects" className="link">
+            See all projects
+          </Link>
+        </div>
+        <ul className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2">
+          {selected.map((p) => (
+            <li key={p.slug}>
+              <h3 className="title-3">{p.name}</h3>
+              <p className="mt-1 text-lg">{p.tagline}</p>
+              <p className="mt-3 leading-relaxed text-on-surface-variant">{p.shortDesc}</p>
+              <div className="mt-4">
+                <ProjectLinks project={p} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </section>
+
+      <section id="services" className="wrap pt-4 pb-20 sm:pb-28">
+        <h2 className="title-2">Freelance services</h2>
         <div className="mt-10 border-t border-outline-variant">
           {SERVICES.map((s) => (
             <div
@@ -165,52 +249,6 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="wrap py-20 sm:py-28">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="title-2">More projects</h2>
-          <Link href="/projects" className="link">
-            See all projects
-          </Link>
-        </div>
-        <ul className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2">
-          {selected.map((p) => (
-            <li key={p.slug}>
-              <h3 className="title-3">{p.name}</h3>
-              <p className="mt-1 text-lg">{p.tagline}</p>
-              <p className="mt-3 leading-relaxed text-on-surface-variant">{p.shortDesc}</p>
-              <div className="mt-4">
-                <ProjectLinks project={p} />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="border-t border-outline-variant py-20 sm:py-24">
-        <div className="wrap grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="title-2">Where I&apos;ve worked</h2>
-            <Link href="/resume" className="link mt-5 inline-block">
-              View my resume
-            </Link>
-          </div>
-          <ul className="space-y-10 lg:col-span-8">
-            {jobs.map((job) => (
-              <li key={job.organization}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="title-3">{job.organization}</h3>
-                  <p className="text-on-surface-variant">{job.period}</p>
-                </div>
-                <p className="mt-1">{job.role}</p>
-                <p className="mt-3 max-w-2xl leading-relaxed text-on-surface-variant">
-                  {job.highlights[0]}
-                </p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

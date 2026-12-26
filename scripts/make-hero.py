@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 from hideinhue import Payload, embed, extract
 src,out,font=sys.argv[1:4]
 cover=np.asarray(Image.open(src).convert("RGB")).copy()
-msg="Hi, I'm Abhay. I'm available for freelance work. Tell me what you want to build: abhayrajput11104@gmail.com\n"
+msg="Hi, I'm Abhay. I'm available for full-time roles and freelance work. Say hello: abhayrajput11104@gmail.com\n"
 text=msg*(66000//len(msg))
 st=embed(cover,Payload.from_text(text),"hire-abhay","lsbm")
 Image.fromarray(st).save(out+"/hidden-message.png",optimize=True)
@@ -19,7 +19,7 @@ W,Hh=1800,1200
 big=lambda a:np.repeat(np.repeat(a,2,0),2,1)
 u,n=big(up),big(dn)
 m=Image.new("L",(W,Hh)); dr=ImageDraw.Draw(m); f=ImageFont.truetype(font,176)
-dr.multiline_text((W/2,Hh/2),"I’m available\nfor freelance work.\nLet’s talk.",font=f,anchor="mm",align="center",spacing=36,fill=255)
+dr.multiline_text((W/2,Hh/2),"I’m available for\nfull-time and\nfreelance work.",font=f,anchor="mm",align="center",spacing=36,fill=255)
 k=np.asarray(m)[...,None]/255
 o=big(cover)*0.10; o[u]=(92,66,24); o[n]=(34,52,104)
 hi=np.full((Hh,W,3),(214,206,190),float); hi[u]=(255,205,104); hi[n]=(170,198,255)

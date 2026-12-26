@@ -3,17 +3,20 @@
 import { useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 
+const ROLE = "A job or internship";
 const TYPES = [
+  ROLE,
   "A new web app",
   "An AI feature or chatbot",
   "Fixing or extending existing code",
-  "A full-time role",
   "Something else",
 ];
 
 /** Writes the enquiry as an email. The site has no server, so the visitor sends it themselves. */
 export function ContactForm() {
   const [status, setStatus] = useState("");
+  const [type, setType] = useState(ROLE);
+  const isRole = type === ROLE;
 
   const compose = (form: HTMLFormElement) => {
     const f = new FormData(form);
@@ -57,22 +60,30 @@ export function ContactForm() {
       </label>
       <label className="block">
         <span className="mb-2 block font-semibold">What is it about?</span>
-        <select name="type" className="field">
+        <select
+          name="type"
+          value={type}
+          onChange={(e) => setType(e.target.value)}
+          className="field"
+        >
           {TYPES.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
       </label>
       <label className="block">
-        <span className="mb-2 block font-semibold">What do you need?</span>
+        <span className="mb-2 block font-semibold">{isRole ? "Tell me about the role" : "What do you need?"}</span>
         <textarea
           name="message"
           required
           rows={6}
           className="field"
-          placeholder="What should it do, and who will use it?"
+          placeholder={
+            isRole ? "The company, the work and where it's based" : "What should it do, and who will use it?"
+          }
         />
       </label>
+      {!isRole && (
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">
           <span className="mb-2 block font-semibold">
@@ -87,6 +98,7 @@ export function ContactForm() {
           <input name="budget" className="field" />
         </label>
       </div>
+      )}
       <div className="flex flex-wrap gap-3">
         <button type="submit" className="btn btn-main">
           Open in my email app

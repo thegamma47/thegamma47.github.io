@@ -25,7 +25,6 @@ export default function ResumePage() {
           <p className="mt-1 text-lg">{PROFILE.role}</p>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-on-surface-variant">
             <li>{PROFILE.email}</li>
-            <li>{PROFILE.phone}</li>
             <li>abhayrajpoot47.vercel.app</li>
             <li>github.com/{PROFILE.handle}</li>
             <li>linkedin.com/in/abhayrajpoot7380</li>

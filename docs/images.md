@@ -3,7 +3,7 @@
 In `public/work/`, `hero-photo.webp` and `hero-hidden.webp` come from one real run of the
 [Hide In Hue](https://github.com/thegamma47/Hide_In_Hue) engine:
 
-- `hidden-message.png` is the espresso photo with a 65,988-character message embedded in `lsbm`
+- `hidden-message.png` is the espresso photo with a 65,912-character message embedded in `lsbm`
   mode. The passphrase is `hire-abhay`. Keep it as a PNG: recompressing it destroys the message.
 - `hero-photo.webp` is that picture, resized for the page.
 - `hero-hidden.webp` maps the pixels that changed: amber went up one shade, blue went down one.

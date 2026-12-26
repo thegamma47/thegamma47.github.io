@@ -38,16 +38,15 @@ export const PROFILE = {
   intro:
     "Full-stack and AI developer with a B.Tech in Artificial Intelligence (2026, CGPA 8.0). I build and deploy web apps and LLM tools end to end, including Hide In Hue and CodeSentinel, and have interned at DRDO Kanpur and Fameweb.",
   description:
-    "Abhay Rajpoot is a freelance full-stack and AI developer. See Hide In Hue, encrypted messages hidden in photos, and CodeSentinel, AI code review for GitHub repositories.",
+    "Abhay Rajpoot is a full-stack and AI developer, open to full-time roles and freelance projects. See Hide In Hue, encrypted messages hidden in photos, and CodeSentinel, AI code review for GitHub repositories.",
   location: "Greater Noida, India",
   university: "Gautam Buddha University, Greater Noida, UP",
   degree: "B.Tech in Artificial Intelligence (CGPA: 8.0 · 2022–2026)",
-  phone: "+91 7380544147",
   email: "abhayrajput11104@gmail.com",
   github: "https://github.com/thegamma47",
   linkedin: "https://www.linkedin.com/in/abhayrajpoot7380/",
   domain: "https://abhayrajpoot47.vercel.app",
-  availability: "Available for freelance projects and full-time roles",
+  availability: "Open to full-time roles and freelance projects",
 };
 
 export const SERVICES = [
@@ -79,7 +78,7 @@ export const SERVICES = [
 
 export const PROCESS = [
   {
-    title: "You describe the job",
+    title: "You describe the project",
     body: "A few lines about what you need, any deadline and your budget. Rough is fine.",
   },
   {

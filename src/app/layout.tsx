@@ -18,7 +18,7 @@ const publicSans = Public_Sans({
   display: "swap",
 });
 
-const TITLE = `${PROFILE.name}, freelance full-stack and AI developer`;
+const TITLE = `${PROFILE.name}, full-stack and AI developer`;
 const SHARE_IMAGE = {
   url: "/og.png",
   width: 1200,

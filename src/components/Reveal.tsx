@@ -99,7 +99,7 @@ export function Reveal() {
         <img
           ref={photo}
           src="/work/hero-photo.webp"
-          alt="A cup of espresso on a red saucer. Hidden in its pixels: “I'm available for freelance work. Let's talk.”"
+          alt="A cup of espresso on a red saucer. Hidden in its pixels: “I'm available for full-time and freelance work.”"
           width={W}
           height={H}
           fetchPriority="high"

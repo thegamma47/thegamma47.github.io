@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         <h1 className="title-1">Work</h1>
         <p className="lead mt-5 max-w-2xl">
           Products, internship work and experiments. Most are open source, so you can read the code
-          before you hire me.
+          behind them.
         </p>
 
         <ul className="mt-14 grid gap-10 lg:grid-cols-2">
