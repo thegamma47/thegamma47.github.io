@@ -97,7 +97,7 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="wrap grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
+      <section className="wrap grid items-center gap-12 pt-18 pb-12 sm:py-20 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
           <h1 className="title-1">I build web apps and AI tools, from idea to live site.</h1>
           <p className="lead mt-6 max-w-xl">

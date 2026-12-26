@@ -136,9 +136,97 @@ body {
   }
 }
 
+/* The character hanging from the name in the header. Its window clips it as it climbs away. */
+.pixel {
+  position: absolute;
+  top: calc(100% - 7px);
+  left: 0;
+  pointer-events: none;
+}
+.pixel-window {
+  overflow: hidden;
+  width: 72px;
+  height: 84px;
+}
+.pixel-body {
+  display: block;
+  margin-left: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 0;
+  transition: translate 0.35s ease-in;
+  animation: pixel-sway 3.2s ease-in-out infinite alternate;
+}
+.pixel-body:focus-visible {
+  outline-offset: -3px;
+}
+.pixel-up .pixel-body {
+  translate: 0 -100%;
+}
+.pixel-eyes {
+  transform-origin: 50% 45px;
+  animation: pixel-blink 4.6s infinite;
+}
+.pixel-bubble {
+  position: absolute;
+  top: 32px;
+  left: 74px;
+  width: max-content;
+  padding: 0.375rem 0.75rem;
+  border-radius: 4px;
+  background: rgb(var(--on-surface));
+  color: rgb(var(--surface));
+  font-size: 0.875rem;
+  line-height: 1.35;
+  transition: opacity 0.15s;
+  animation: pixel-speak 0.2s ease-out;
+}
+.pixel-bubble::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -6px;
+  border: solid transparent;
+  border-width: 5px 7px 5px 0;
+  border-right-color: rgb(var(--on-surface));
+}
+.pixel-up .pixel-bubble {
+  opacity: 0;
+}
+@keyframes pixel-sway {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+@keyframes pixel-blink {
+  0%,
+  95%,
+  100% {
+    scale: 1 1;
+  }
+  97.5% {
+    scale: 1 0.1;
+  }
+}
+@keyframes pixel-speak {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .pixel-body,
+  .pixel-eyes,
+  .pixel-bubble {
+    animation: none;
+    transition: none;
   }
 }
 

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { HangingPixel } from "./HangingPixel";
 import { useTheme } from "./ThemeProvider";
 import { PROFILE } from "@/data/portfolio";
 
@@ -24,9 +25,12 @@ export function Navbar() {
   return (
     <header className="site sticky top-0 z-50 border-b border-outline-variant bg-surface">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="font-display text-xl font-semibold tracking-tight">
-          {PROFILE.name}
-        </Link>
+        <div className="relative">
+          <Link href="/" className="font-display text-xl font-semibold tracking-tight">
+            {PROFILE.name}
+          </Link>
+          {!open && <HangingPixel />}
+        </div>
 
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((item) => {
