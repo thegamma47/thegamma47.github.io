@@ -236,6 +236,10 @@ const CURATED_PROJECTS: ProjectItem[] = [
     stack: ["TypeScript", "React", "Node.js", "MongoDB", "Recharts"],
     githubUrl: "https://github.com/thegamma47/beforeyoubuy",
     liveUrl: "https://buycost.vercel.app",
+    images: [
+      { src: "/work/beforeyoubuy-home.webp", alt: "BeforeYouBuy home page showing that a ₹42,000 air conditioner costs ₹76,964 to own over three years", width: 1440, height: 900 },
+      { src: "/work/beforeyoubuy-rent.webp", alt: "BeforeYouBuy comparing the cost of buying and renting a car over four years, with a chart", width: 1440, height: 900 },
+    ],
     tier: "selected",
     onResume: true,
     language: "TypeScript",
@@ -253,6 +257,16 @@ const CURATED_PROJECTS: ProjectItem[] = [
     ],
     stack: ["Next.js", "TypeScript", "FastAPI", "Python"],
     githubUrl: "https://github.com/thegamma47/reviewshield-ai",
+    facts: [
+      { value: "0.947", label: "F1 score on the public dataset's test reviews" },
+      { value: "5.1%", label: "of genuine test reviews wrongly flagged" },
+      { value: "6,059", label: "reviews held back to test the model" },
+    ],
+    images: [
+      { src: "/work/reviewshield-bulk.webp", alt: "ReviewShield results for a file of 67 reviews, with charts of each label and the spread of risk scores", width: 1440, height: 900 },
+      { src: "/work/reviewshield-single.webp", alt: "ReviewShield marking one review as promotional spam and highlighting the phrases that gave it away", width: 1440, height: 900 },
+      { src: "/work/reviewshield-home.webp", alt: "ReviewShield home page with the headline “Find fake, generated and spam reviews, and see why”", width: 1440, height: 900 },
+    ],
     tier: "selected",
     onResume: true,
     language: "TypeScript",

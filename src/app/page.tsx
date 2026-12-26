@@ -202,6 +202,15 @@ export default function HomePage() {
         <ul className="mt-10 grid gap-x-12 gap-y-12 md:grid-cols-3">
           {selected.map((p) => (
             <li key={p.slug}>
+              {p.images && (
+                <Image
+                  src={p.images[0].src}
+                  alt={p.images[0].alt}
+                  width={p.images[0].width}
+                  height={p.images[0].height}
+                  className="mb-5 aspect-[8/5] w-full rounded-sm border border-outline-variant object-cover object-top"
+                />
+              )}
               <h3 className="title-3">{p.name}</h3>
               <p className="mt-1 text-lg">{p.tagline}</p>
               <p className="mt-3 leading-relaxed text-on-surface-variant">{p.shortDesc}</p>
