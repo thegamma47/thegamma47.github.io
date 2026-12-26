@@ -1,107 +1,61 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { GraduationCap, MapPin } from "lucide-react";
-import { FOCUS_AREAS, PROFILE, TECH_STACK } from "@/data/portfolio";
+import { ContactCta } from "@/components/ContactCta";
+import { PROFILE, TECH_GROUPS } from "@/data/portfolio";
+
+export const metadata: Metadata = {
+  title: "About",
+  description: `${PROFILE.name} is a full-stack and AI developer in ${PROFILE.location}, with a B.Tech in Artificial Intelligence.`,
+};
 
 export default function AboutPage() {
   return (
-    <div className="bg-surface py-16 sm:py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-14">
-        <header className="space-y-4 border-b border-outline-variant/40 pb-10">
-          <p className="text-label-caps text-on-surface-variant">ABOUT</p>
-          <h1 className="text-headline-xl text-on-surface">
-            AI Engineer &amp; Full-Stack Builder
-          </h1>
-          <p className="text-body-intro text-on-surface-variant leading-relaxed">
-            I&apos;m {PROFILE.name}, a {PROFILE.degree} graduate from{" "}
-            {PROFILE.university}. I build production RAG applications,
-            dual-LLM evaluation platforms, and secure MERN systems—backed by an
-            applied cryptography R&amp;D internship at DRDO Kanpur.
+    <>
+      <div className="wrap py-14 sm:py-20">
+        <h1 className="title-1 max-w-4xl">I like taking a hard idea and making it simple to use.</h1>
+        <div className="mt-10 max-w-2xl space-y-5 text-lg leading-relaxed">
+          <p>
+            I&apos;m {PROFILE.name}, a full-stack and AI developer based in {PROFILE.location}. I
+            finished a B.Tech in Artificial Intelligence at Gautam Buddha University in 2026.
           </p>
-          <div className="flex flex-wrap gap-6 pt-2 font-mono text-xs text-on-surface-variant">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-emerald-400" />
-              {PROFILE.location}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <GraduationCap className="h-3.5 w-3.5 text-emerald-400" />
-              {PROFILE.university}
-            </span>
-          </div>
-        </header>
+          <p>
+            At DRDO&apos;s research lab in Kanpur I turned cryptography papers into a messaging
+            platform that more than 30 government test users tried. That work later grew into{" "}
+            <Link href="/projects/hide-in-hue" className="link">Hide In Hue</Link>. At Fameweb I
+            built the APIs and frontend of a music streaming app.
+          </p>
+          <p>
+            Since then I&apos;ve been building products of my own, like{" "}
+            <Link href="/projects/code-sentinel" className="link">CodeSentinel</Link>, and taking
+            each one all the way to a live site.
+          </p>
+        </div>
 
-        <section className="space-y-5">
-          <p className="text-label-caps text-on-surface-variant">EDUCATION</p>
-          <div className="border border-outline-variant/60 bg-surface-container-low p-6 space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-display font-semibold text-on-surface">
-                {PROFILE.university}
-              </h2>
-              <span className="font-mono text-xs text-emerald-400">
-                B.Tech · AI (2022–2026) · CGPA 8.0
-              </span>
+        <h2 className="title-2 mt-20">What I work with</h2>
+        <dl className="mt-8 border-t border-outline-variant">
+          {TECH_GROUPS.map((g) => (
+            <div key={g.name} className="grid gap-2 border-b border-outline-variant py-5 sm:grid-cols-12">
+              <dt className="title-3 sm:col-span-3">{g.name}</dt>
+              <dd className="text-lg text-on-surface-variant sm:col-span-9">{g.items.join(", ")}</dd>
             </div>
-            <p className="text-sm text-on-surface-variant">
-              Bachelor of Technology in Artificial Intelligence at Gautam Buddha
-              University, Greater Noida, UP. Certifications include the Deep
-              Learning Specialization and Meta Frontend Developer Certificate.
-              Prior schooling: Class XII (UP Board, 70%, Jhansi 2021) &amp;
-              Class X (CBSE, 75%, Jhansi 2019).
-            </p>
-          </div>
-        </section>
+          ))}
+        </dl>
 
-        <section className="space-y-5">
-          <p className="text-label-caps text-on-surface-variant">
-            ENGINEERING FOCUS
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {FOCUS_AREAS.map((area) => (
-              <div
-                key={area.title}
-                className="border border-outline-variant/60 bg-surface-container-low p-5 space-y-2"
-              >
-                <h3 className="text-base font-semibold text-on-surface">
-                  {area.title}
-                </h3>
-                <p className="text-sm text-on-surface-variant leading-relaxed">
-                  {area.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="space-y-5">
-          <p className="text-label-caps text-on-surface-variant">
-            TECHNICAL MATRIX
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {TECH_STACK.map((tech) => (
-              <span
-                key={tech}
-                className="border border-outline-variant/60 bg-surface-container-low px-3.5 py-2 font-mono text-xs text-on-surface"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <div className="pt-4 border-t border-outline-variant/40 flex flex-wrap gap-4">
-          <Link
-            href="/projects"
-            className="bg-primary text-on-primary px-5 py-3 text-xs font-semibold tracking-wider uppercase"
-          >
-            Explore All Projects
+        <h2 className="title-2 mt-20">Education</h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed">
+          B.Tech in Artificial Intelligence, {PROFILE.university}, 2022 to 2026, CGPA 8.0. I also
+          hold the Deep Learning Specialization and the Meta Frontend Developer Certificate.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-6">
+          <Link href="/experience" className="link">
+            See my experience
           </Link>
-          <Link
-            href="/contact"
-            className="border border-outline-variant px-5 py-3 text-xs font-semibold tracking-wider uppercase text-on-surface hover:bg-surface-container"
-          >
-            Get in Touch
+          <Link href="/resume" className="link">
+            View my resume
           </Link>
         </div>
       </div>
-    </div>
+      <ContactCta />
+    </>
   );
 }

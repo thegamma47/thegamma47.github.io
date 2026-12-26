@@ -11,7 +11,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
   mounted: false,
 });
@@ -27,11 +27,12 @@ function subscribeTheme(callback: () => void) {
 
 function getThemeSnapshot(): Theme {
   const saved = window.localStorage.getItem("theme");
-  return saved === "light" ? "light" : "dark";
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function getServerThemeSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
 const emptySubscribe = () => () => {};

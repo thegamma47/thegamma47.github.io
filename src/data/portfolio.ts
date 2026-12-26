@@ -1,320 +1,320 @@
 import syncedRepos from "./synced-repos.json";
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface ProjectItem {
   slug: string;
   name: string;
-  eyebrow: string;
-  category:
-    | "AI & RAG"
-    | "Full-Stack"
-    | "Security & R&D"
-    | "Agents & Tools";
+  /** One plain sentence: what it does for the person using it. */
+  tagline: string;
   shortDesc: string;
-  longDesc: string;
+  /** The problem the project solves, for its case study. */
+  problem?: string;
   highlights: string[];
+  /** Engineering decisions, for its case study. */
+  decisions?: { title: string; body: string }[];
+  facts?: { value: string; label: string }[];
   stack: string[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
-  featured: boolean;
-  stars?: number;
+  /** Shown beside the live link, e.g. a slow first load on free hosting. */
+  liveNote?: string;
+  images?: ProjectImage[];
+  /** "spotlight" leads the home page; "selected" is listed under it; the rest only on /projects. */
+  tier: "spotlight" | "selected" | "other";
+  onResume?: boolean;
   language: string;
-  architecture?: string[];
-  metrics?: { label: string; value: string }[];
 }
 
 export const PROFILE = {
   name: "Abhay Rajpoot",
-  brandUpper: "ABHAY RAJPOOT",
   handle: "thegamma47",
-  roleEyebrow: "AI & FULL-STACK ENGINEER · B.TECH AI (2026)",
-  headline: "Abhay Rajpoot",
+  role: "Full-stack and AI developer",
   intro:
-    "B.Tech AI graduate (2026, CGPA: 8.0) building LLM applications with RAG, embeddings, and model evaluation. Deployed live AI systems (CodeSentinel, EvalLab) and completed an R&D internship at DRDO Kanpur.",
-  location: "Greater Noida, UP",
+    "Full-stack and AI developer with a B.Tech in Artificial Intelligence (2026, CGPA 8.0). I build and deploy web apps and LLM tools end to end, including Hide In Hue and CodeSentinel, and have interned at DRDO Kanpur and Fameweb.",
+  description:
+    "Abhay Rajpoot is a freelance full-stack and AI developer. See Hide In Hue, encrypted messages hidden in photos, and CodeSentinel, AI code review for GitHub repositories.",
+  location: "Greater Noida, India",
   university: "Gautam Buddha University, Greater Noida, UP",
   degree: "B.Tech in Artificial Intelligence (CGPA: 8.0 · 2022–2026)",
   phone: "+91 7380544147",
   email: "abhayrajput11104@gmail.com",
   github: "https://github.com/thegamma47",
   linkedin: "https://www.linkedin.com/in/abhayrajpoot7380/",
-  domain: "https://thegamma47.github.io",
-  availability: "Seeking entry-level AI Engineer & Full-Stack roles",
+  domain: "https://abhayrajpoot47.vercel.app",
+  availability: "Available for freelance projects and full-time roles",
 };
 
-export const KEY_METRICS = [
+export const SERVICES = [
   {
-    value: "8.0",
-    label: "B.Tech AI CGPA · Gautam Buddha University (2026)",
+    title: "Web apps, start to finish",
+    description:
+      "Accounts, dashboards, APIs and a database behind a clean interface. Built in React or Next.js with Node.js or FastAPI, then deployed.",
+    proof: { label: "Hide In Hue", slug: "hide-in-hue" },
   },
   {
-    value: "2 Live",
-    label: "Production AI apps deployed (CodeSentinel & EvalLab)",
+    title: "AI features that use your own data",
+    description:
+      "Chatbots, document search and review tools that answer from your content and show where the answer came from, with limits so the API bill stays under control.",
+    proof: { label: "CodeSentinel", slug: "code-sentinel" },
   },
   {
-    value: "DRDO",
-    label: "Full-Stack & Cryptography R&D Intern · DMSRDE Kanpur",
+    title: "Security and private data",
+    description:
+      "Login systems, encryption, rate limits and per-user access checks, added to a new product or an existing one.",
+    proof: { label: "DRDO secure messaging", slug: "drdo-secure-messaging" },
   },
   {
-    value: "58%",
-    label: "Embedding RAM cut (815 MB → ~340 MB) in CodeSentinel",
+    title: "Fixing and extending existing code",
+    description:
+      "Bugs, missing features, slow or memory-hungry services, tests and deployment for a codebase you already have.",
+    proof: { label: "Fameweb music platform", slug: "fameweb-music-platform" },
   },
 ];
 
-export const TECH_STACK = [
-  "Python",
-  "TypeScript",
-  "JavaScript",
-  "FastAPI",
-  "React.js",
-  "Node.js",
-  "Express.js",
-  "LangChain",
-  "ChromaDB",
-  "Pinecone",
-  "RAG Pipelines",
-  "Groq API",
-  "OpenRouter",
-  "Gemini 2.5 Flash",
-  "MongoDB",
-  "SQL",
-  "TailwindCSS",
-  "DaisyUI",
-  "Docker",
-  "Jest",
-  "Vercel",
-  "Render",
-  "Linux",
+export const PROCESS = [
+  {
+    title: "You describe the job",
+    body: "A few lines about what you need, any deadline and your budget. Rough is fine.",
+  },
+  {
+    title: "We agree on scope",
+    body: "I reply with questions, then a written list of what will be built, the price and the timeline.",
+  },
+  {
+    title: "You see it as it grows",
+    body: "I work in small stages and share a link you can open and comment on.",
+  },
+  {
+    title: "You own the result",
+    body: "I deploy it and hand over the source code with instructions for running it.",
+  },
 ];
 
-export const FOCUS_AREAS = [
-  {
-    title: "RAG & Vector Search Systems",
-    description:
-      "Designing embedding and retrieval pipelines with ChromaDB, Pinecone, ONNX runtime, commit-SHA caching, and human-in-the-loop feedback loops.",
-    icon: "sparkles",
-  },
-  {
-    title: "LLM Evaluation & Benchmarking",
-    description:
-      "Engineering parallel dual-LLM evaluation playgrounds, exact-match test suites, latency telemetry, and MongoDB daily quota guards.",
-    icon: "cpu",
-  },
-  {
-    title: "Full-Stack MERN & FastAPI",
-    description:
-      "Building React, Node.js, Express, FastAPI, and MongoDB Atlas applications hardened with HTTP-only JWT cookies, bcrypt, and Jest/Supertest.",
-    icon: "layers",
-  },
-  {
-    title: "Applied Cryptography & Security",
-    description:
-      "Translating cryptography papers into working code—including LSB image steganography with Sharp and one-time recovery keys at DRDO.",
-    icon: "terminal",
-  },
+export const TECH_GROUPS = [
+  { name: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"] },
+  { name: "Backend", items: ["Python", "FastAPI", "Node.js", "Express", "PostgreSQL", "MongoDB"] },
+  { name: "AI", items: ["RAG pipelines", "LangChain", "ChromaDB", "Pinecone", "OpenRouter", "Groq", "Gemini"] },
+  { name: "Delivery", items: ["Docker", "GitHub Actions", "Vercel", "Render", "Jest", "Linux"] },
 ];
 
 const CURATED_PROJECTS: ProjectItem[] = [
   {
-    slug: "code-sentinel",
-    name: "CodeSentinel: AI Code Review with RAG",
-    eyebrow: "PYTHON / FASTAPI / CHROMADB / RAG",
-    category: "AI & RAG",
+    slug: "hide-in-hue",
+    name: "Hide In Hue",
+    tagline: "Send a private message inside an ordinary photo.",
     shortDesc:
-      "Paste any public GitHub repository URL and get an automated senior-developer code review citing exact file paths and line numbers using ChromaDB, ONNX embeddings, and OpenRouter.",
-    longDesc:
-      "CodeSentinel indexes public GitHub repositories into ChromaDB using lightweight ONNX embeddings and runs four specialized review lenses plus a verification pass. Tested across ~10 repositories, it flagged a critical authentication vulnerability inside EvalLab which was immediately fixed.",
+      "A messaging app that encrypts your words and hides them in the pixels of a picture. The photo looks the same, and only the person you send it to can read it.",
+    problem:
+      "Encrypted messages are private, but they still look like secrets. Hide In Hue makes the message invisible as well: it encrypts the text in the browser, then spreads it across a photo's pixels so there is nothing to notice. It also had to be simple enough that nobody needs to understand any of that to use it.",
     highlights: [
-      "Four specialized code-review lenses + verification pass citing exact file paths and line numbers",
-      "Tested on ~10 repositories; caught and fixed a real critical auth bug in EvalLab",
-      "Async job queue, rate limits, daily budget cap, and commit-SHA caching cutting memory from 815 MB to ~340 MB",
+      "Encryption and hiding happen in the browser, so the server never sees a message",
+      "Four hiding methods, including one that survives JPEG compression down to quality 60",
+      "Works without an account, on phones, and in light and dark mode",
     ],
-    stack: ["Python", "FastAPI", "React", "Docker", "ChromaDB", "ONNX", "OpenRouter"],
+    facts: [
+      { value: "1 in 256", label: "the most any colour value changes with the default methods" },
+      { value: "4", label: "hiding methods, each measured for quality and detectability" },
+      { value: "AES-256", label: "authenticated encryption before anything is hidden" },
+    ],
+    decisions: [
+      {
+        title: "The server can't read anything",
+        body: "Each account has its own key pair, made on the device. A message is locked to the recipient's public key (ECDH P-256) and encrypted with AES-256-GCM before upload. The server stores a finished picture and a private key it cannot open.",
+      },
+      {
+        title: "One engine, two languages",
+        body: "The hiding engine exists in Python for research and the command line, and in TypeScript for the browser. Tests check that the two produce bit-exact results, so a picture made in one opens in the other.",
+      },
+      {
+        title: "Measured, not assumed",
+        body: "A research bench runs every method through JPEG compression, noise and steganalysis detectors. The default method leaves a standard detector close to guessing, with an error rate of 0.49 where 0.5 is a coin toss.",
+      },
+      {
+        title: "One image to deploy",
+        body: "The website and API ship as a single Docker image. GitHub Actions runs the engine, API and browser tests on every push.",
+      },
+    ],
+    stack: ["React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "WebCrypto", "Docker"],
+    githubUrl: "https://github.com/thegamma47/Hide_In_Hue",
+    liveUrl: "https://hideinhue.onrender.com",
+    liveNote: "Free hosting: the first load can take about 30 seconds.",
+    images: [
+      { src: "/work/hide-in-hue-landing.webp", alt: "Hide In Hue home page with the headline “Your image. Another story.” beside a scatter of photos", width: 1440, height: 900 },
+      { src: "/work/hide-in-hue-message.webp", alt: "A received message opened next to the cat photo that carried it", width: 1440, height: 900 },
+      { src: "/work/hide-in-hue-compose.webp", alt: "Writing a new message and choosing how to hide it in a photo", width: 1440, height: 900 },
+    ],
+    tier: "spotlight",
+    onResume: true,
+    language: "TypeScript",
+  },
+  {
+    slug: "code-sentinel",
+    name: "CodeSentinel",
+    tagline: "Paste a GitHub link, get a code review.",
+    shortDesc:
+      "An AI reviewer that reads a whole repository and reports bugs, security issues and improvements, each with the file, the line numbers and a suggested fix.",
+    problem:
+      "A codebase is usually far bigger than what a language model can read at once, and a model that guesses is worse than no review. CodeSentinel finds the relevant code first, reviews only what it retrieved, and then checks its more serious findings against the full file before reporting them.",
+    highlights: [
+      "Reviews for security, bugs, quality and strengths, then verifies the serious findings",
+      "Found a critical authentication bug in EvalLab, another of my projects, which I then fixed",
+      "Rate limits, a daily budget and caching keep the AI costs capped",
+    ],
+    facts: [
+      { value: "815 → 340 MB", label: "peak memory after tuning the embedding step" },
+      { value: "4 + 1", label: "review passes, then a second pass to verify findings" },
+      { value: "0", label: "repeat AI calls for a repository that hasn't changed" },
+    ],
+    decisions: [
+      {
+        title: "Answers come from the code",
+        body: "Files are split into overlapping pieces that remember their line numbers, embedded locally and stored in ChromaDB. The model may only use the pieces retrieved for each question, which is how every finding can point to a file and line.",
+      },
+      {
+        title: "Fits in 512 MB",
+        body: "Running the embedding model through ONNX instead of PyTorch, in small batches, cut peak memory from 815 MB to about 340 MB. At most two reviews run at once.",
+      },
+      {
+        title: "Costs can't run away",
+        body: "Reviews run as background jobs behind a per-visitor rate limit and a daily budget. Reports are cached by commit, so an unchanged repository costs nothing to open again.",
+      },
+      {
+        title: "Untrusted code stays untrusted",
+        body: "Repositories are read through the GitHub API and never executed. Their contents are treated as data, and the model's output is validated and retried if it's malformed.",
+      },
+    ],
+    stack: ["Python", "FastAPI", "React", "TypeScript", "ChromaDB", "ONNX", "Docker"],
     githubUrl: "https://github.com/thegamma47/code-sentinel",
     liveUrl: "https://code-sentinel-steel.vercel.app",
-    featured: true,
-    stars: 1,
+    liveNote: "Open the sample report for an instant look. A live review can take a few minutes.",
+    images: [
+      { src: "/work/code-sentinel-findings.webp", alt: "CodeSentinel findings list with one warning expanded to show the file, lines, problem and suggested fix", width: 1440, height: 900 },
+      { src: "/work/code-sentinel-report.webp", alt: "CodeSentinel report summary: 27 files reviewed, 0 critical issues, 5 warnings, 5 minor issues and 5 strengths", width: 1440, height: 900 },
+    ],
+    tier: "spotlight",
+    onResume: true,
     language: "Python",
-    metrics: [
-      { label: "Memory Cut", value: "815→340 MB" },
-      { label: "Review Lenses", value: "4 + Verify" },
-      { label: "Repos Audited", value: "~10" },
-    ],
-    architecture: [
-      "Commit-SHA repository cache skips redundant parsing and embedding on unchanged trees",
-      "Switched heavy embedding weights to ONNX runtime, cutting container RAM by ~58%",
-      "Async worker pipeline enforces per-request rate limits and a daily LLM budget ceiling",
-    ],
   },
   {
     slug: "evallab",
-    name: "EvalLab: LLM Evaluation Playground",
-    eyebrow: "REACT / EXPRESS / MONGODB / GROQ API",
-    category: "AI & RAG",
+    name: "EvalLab",
+    tagline: "Test one prompt on two AI models, side by side.",
     shortDesc:
-      "Side-by-side LLM evaluation playground that executes a prompt across two models in parallel and scores outputs against custom test cases with PASS/FAIL and latency tracking.",
-    longDesc:
-      "EvalLab helps engineers benchmark prompt iterations deterministically. Built with React + Vite on Vercel and Node.js + Express + MongoDB Atlas on Render, it runs parallel LLM requests via Groq API, authenticates users with JWT + bcrypt, and enforces daily per-user and global run limits.",
+      "Runs a prompt against two models at the same time and marks each answer pass or fail against your own test cases, with response times.",
     highlights: [
-      "Parallel dual-LLM prompt execution scored against custom test assertions (PASS/FAIL & latency)",
-      "JWT + bcrypt authentication with per-user (40/day) and global (300/day) run limits stored in MongoDB",
-      "Split production deployment: React + Vite client on Vercel and Express REST API on Render",
+      "Runs both models in parallel and scores every case by exact match",
+      "Accounts with JWT and bcrypt; datasets and runs are private to each user",
+      "Daily limits per user (40) and overall (300), stored in MongoDB, protect the API key",
     ],
-    stack: ["React", "Vite", "Node.js", "Express", "MongoDB Atlas", "JWT", "Groq API"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "Groq"],
     githubUrl: "https://github.com/thegamma47/evallab",
     liveUrl: "https://evallab-vercel.vercel.app",
-    featured: true,
-    stars: 1,
+    liveNote: "Free hosting: the first request can take up to 50 seconds.",
+    images: [
+      { src: "/work/evallab.webp", alt: "EvalLab results: two models answering the same questions, each marked pass with its response time", width: 1440, height: 996 },
+    ],
+    tier: "selected",
+    onResume: true,
     language: "JavaScript",
-    metrics: [
-      { label: "User Quota", value: "40 / day" },
-      { label: "Global Pool", value: "300 / day" },
-      { label: "Execution", value: "Parallel" },
+  },
+  {
+    slug: "beforeyoubuy",
+    name: "BeforeYouBuy",
+    tagline: "See what a purchase will really cost over the years.",
+    shortDesc:
+      "Adds up price, electricity, repairs, financing and resale value for things like phones, appliances and vehicles, built for the Indian market.",
+    highlights: [
+      "Compares ownership over 1, 2, 3 and 5 years, with charts and buy-versus-rent",
+      "Shareable read-only reports, PDF and CSV export",
+      "Tracks real expenses against the prediction after you buy",
     ],
-    architecture: [
-      "Concurrent Promise execution dispatches identical prompts to two LLM models simultaneously",
-      "MongoDB Atlas atomic quota counters protect API keys against runaway usage",
-      "Hardened JWT auth flow audited and verified using CodeSentinel's security lens",
+    stack: ["TypeScript", "React", "Node.js", "MongoDB", "Recharts"],
+    githubUrl: "https://github.com/thegamma47/beforeyoubuy",
+    liveUrl: "https://buycost.vercel.app",
+    tier: "selected",
+    language: "TypeScript",
+  },
+  {
+    slug: "reviewshield-ai",
+    name: "ReviewShield AI",
+    tagline: "Spot customer reviews that look fake, and see why.",
+    shortDesc:
+      "Scores reviews for signs of being generated, deceptive, promotional or duplicated, and highlights the words behind each score.",
+    highlights: [
+      "Uses trained machine-learning models, with no paid AI service",
+      "Checks up to 5,000 reviews at once from CSV, Excel, JSON or text",
+      "Explains every result with the exact features that drove it",
     ],
+    stack: ["Next.js", "TypeScript", "FastAPI", "Python"],
+    githubUrl: "https://github.com/thegamma47/reviewshield-ai",
+    tier: "selected",
+    language: "TypeScript",
   },
   {
     slug: "mentora",
-    name: "Mentora: RAG University Chatbot",
-    eyebrow: "FASTAPI / LANGCHAIN / GEMINI 2.5 / PINECONE",
-    category: "AI & RAG",
+    name: "Mentora",
+    tagline: "A university assistant that answers in Hindi and English.",
     shortDesc:
-      "Omnichannel RAG-based university assistant (team of 2) answering student queries across websites, WhatsApp, and emails with a human-in-the-loop Pinecone feedback cycle.",
-    longDesc:
-      "Mentora unifies university knowledge scattered across portals, WhatsApp announcements, and email threads into a fast WebSocket-enabled RAG assistant powered by LangChain, Gemini 2.5 Flash, FastAPI, and Pinecone.",
+      "Reads university notices and documents, scanned ones included, and answers student questions about courses, hostels, exams and fees. Built in a team of two.",
     highlights: [
-      "Omnichannel RAG assistant ingesting university websites, WhatsApp messages, and emails",
-      "Real-time WebSocket chat powered by LangChain, Gemini 2.5 Flash, and Pinecone vector search",
-      "Feedback loop routing low-confidence answers to human review before indexing validated replies back into Pinecone",
+      "Reads scanned PDFs and images of notices with OCR",
+      "Searches notices by meaning using Pinecone, then answers in plain language",
+      "Pulls tables, emails and phone numbers out of notices",
     ],
-    stack: ["Python", "FastAPI", "LangChain", "Gemini 2.5 Flash", "Pinecone", "React.js", "WebSockets"],
+    stack: ["FastAPI", "React", "TypeScript", "Pinecone", "MongoDB", "Groq"],
     githubUrl: "https://github.com/thegamma47/Mentora",
-    featured: true,
-    language: "TypeScript / Python",
-    metrics: [
-      { label: "Vector Store", value: "Pinecone" },
-      { label: "LLM", value: "Gemini 2.5" },
-      { label: "Team Size", value: "2 Engineers" },
-    ],
-    architecture: [
-      "Confidence scoring flags uncertain retrievals for human-in-the-loop moderation",
-      "Validated human responses are embedded and upserted back into Pinecone to eliminate repeat gaps",
-      "FastAPI WebSocket server streams grounded answers to the React.js student interface",
-    ],
+    tier: "selected",
+    onResume: true,
+    language: "TypeScript",
   },
   {
     slug: "drdo-secure-messaging",
-    name: "Secure Messaging & LSB Steganography",
-    eyebrow: "DMSRDE, DRDO KANPUR / CRYPTOGRAPHY / SHARP",
-    category: "Security & R&D",
+    name: "DRDO secure messaging",
+    tagline: "A secure messaging platform for a government research lab.",
     shortDesc:
-      "Secure messaging platform built and deployed during my DRDO Kanpur internship for 30+ government test users, featuring a Sharp-based LSB image steganography module.",
-    longDesc:
-      "Developed during a government R&D internship at DMSRDE, DRDO (Kanpur), translating cryptography research papers into a working full-stack React, Express, and MongoDB messaging application.",
+      "Built during my internship at DMSRDE, DRDO Kanpur, and used by more than 30 government test users. It was the starting point for Hide In Hue.",
     highlights: [
-      "Built and deployed a secure messaging platform (React, Express, MongoDB) for 30+ government test users",
-      "Engineered an LSB image steganography module using Sharp generating a one-time recovery key per message",
-      "Translated cryptography research papers into working production code in a government R&D environment",
+      "Built and deployed with React, Express and MongoDB",
+      "Hid messages in images and issued a one-time recovery key for each",
+      "Turned cryptography research papers into working code",
     ],
-    stack: ["React", "Express.js", "MongoDB", "Sharp", "Applied Cryptography"],
-    githubUrl: "https://github.com/thegamma47/Hide_In_Hue_",
-    featured: true,
+    stack: ["React", "Express", "MongoDB", "Sharp"],
+    tier: "other",
+    onResume: true,
     language: "JavaScript",
-    metrics: [
-      { label: "Test Users", value: "30+ Govt" },
-      { label: "Stego Engine", value: "Sharp LSB" },
-      { label: "Recovery", value: "One-Time Key" },
-    ],
-    architecture: [
-      "Sharp pixel-buffer manipulation embeds encrypted payload bits into least-significant RGB channels",
-      "Each embedded transmission issues a single-use cryptographic recovery key",
-      "Full-stack MERN delivery tested under DMSRDE, DRDO Kanpur evaluation criteria",
-    ],
   },
   {
     slug: "fameweb-music-platform",
-    name: "Fameweb Music Streaming Platform",
-    eyebrow: "MERN STACK / JWT COOKIES / JEST & SUPERTEST",
-    category: "Full-Stack",
+    name: "Fameweb music platform",
+    tagline: "A Spotify-inspired music streaming app.",
     shortDesc:
-      "Spotify-inspired music platform built during my MERN Developer Internship at Fameweb, featuring HTTP-only JWT authentication, Express Validator rules, and Jest/Supertest API suites.",
-    longDesc:
-      "Engineered both backend REST APIs (Node.js, Express, MongoDB Atlas) and the React frontend over a 4-month internship (Jul–Oct 2025) with strict auth middleware and automated integration testing.",
+      "Built during my four-month MERN internship at Fameweb, covering both the REST APIs and the React frontend.",
     highlights: [
-      "Designed REST APIs in Node.js, Express, and MongoDB Atlas alongside a Spotify-inspired React frontend",
-      "Implemented JWT authentication using HTTP-only cookies and custom Express route-protection middleware",
-      "Added Express Validator input schemas and automated endpoint tests with Jest and Supertest",
+      "Login with JWTs in HTTP-only cookies and protected routes",
+      "Every request validated before it reaches the database",
+      "Automated API tests with Jest and Supertest",
     ],
-    stack: ["Node.js", "Express.js", "MongoDB Atlas", "React", "JWT", "Jest", "Supertest"],
-    githubUrl: "https://github.com/thegamma47",
-    featured: true,
+    stack: ["Node.js", "Express", "MongoDB", "React", "Jest"],
+    tier: "other",
+    onResume: true,
     language: "JavaScript",
-    metrics: [
-      { label: "Auth", value: "HTTP-Only JWT" },
-      { label: "Validation", value: "Express Validator" },
-      { label: "Tests", value: "Jest + Supertest" },
-    ],
-    architecture: [
-      "Stateless JWT verification via HTTP-only cookies prevents client-side XSS token theft",
-      "Centralized Express validation middleware enforces strict payload contracts across all routes",
-      "Automated Supertest suite verifies auth guards, error status codes, and MongoDB Atlas persistence",
-    ],
   },
   {
     slug: "ai-research-agent",
     name: "AI Research Agent",
-    eyebrow: "JAVASCRIPT / AGENTIC WORKFLOW",
-    category: "Agents & Tools",
+    tagline: "An experiment in multi-step research with AI.",
     shortDesc:
-      "Autonomous JavaScript research assistant decomposing complex queries, gathering evidence, and synthesizing structured technical briefs.",
-    longDesc:
-      "An experimental agentic workflow built in JavaScript exploring multi-step query planning, tool invocation, and structured report generation.",
-    highlights: [
-      "Multi-step query decomposition and iterative evidence synthesis",
-      "Clean modular JavaScript agent architecture hosted on GitHub",
-    ],
-    stack: ["JavaScript", "LLM APIs", "Agentic Workflows"],
+      "Breaks a question into steps, gathers evidence and writes a structured brief.",
+    highlights: ["Plans a question as smaller steps", "Combines the findings into one structured report"],
+    stack: ["JavaScript", "LLM APIs"],
     githubUrl: "https://github.com/thegamma47/ai-research-agent",
-    featured: false,
-    language: "JavaScript",
-  },
-  {
-    slug: "devtinder",
-    name: "DevTinder",
-    eyebrow: "MERN STACK / DEVELOPER MATCHING",
-    category: "Full-Stack",
-    shortDesc:
-      "Full-stack developer networking and matchmaking platform built with the MERN stack, authentication flows, and connection feeds.",
-    longDesc:
-      "A full-stack MERN social application connecting developers by technical stack, featuring secure authentication, profile discovery, and connection request APIs.",
-    highlights: [
-      "Full MERN architecture with user profiles, feed filtering, and connection requests",
-      "Protected REST endpoints with cookie-based authentication",
-    ],
-    stack: ["MongoDB", "Express.js", "React", "Node.js"],
-    githubUrl: "https://github.com/thegamma47/DevTinder",
-    featured: false,
-    language: "JavaScript",
-  },
-  {
-    slug: "hide-in-hue",
-    name: "Hide_In_Hue_",
-    eyebrow: "APPLIED CRYPTOGRAPHY / STEGANOGRAPHY",
-    category: "Security & R&D",
-    shortDesc:
-      "Image steganography and payload concealment implementation hiding encrypted messages inside RGB pixel channels.",
-    longDesc:
-      "Applied cryptography and LSB image steganography repository exploring lossless message embedding and recovery inside raster images.",
-    highlights: [
-      "Least-Significant-Bit (LSB) image encoding preserving visual fidelity",
-      "Keyed extraction workflow preventing unauthorized payload decoding",
-    ],
-    stack: ["JavaScript", "Image Processing", "Cryptography"],
-    githubUrl: "https://github.com/thegamma47/Hide_In_Hue_",
-    featured: false,
+    tier: "other",
     language: "JavaScript",
   },
 ];
@@ -323,57 +323,37 @@ interface SyncedRepo {
   slug: string;
   repoName: string;
   name: string;
-  category: ProjectItem["category"];
   shortDesc: string;
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
-  stars: number;
   language: string;
-  pushedAt: string;
 }
 
-const SYNCED_LIST = syncedRepos as SyncedRepo[];
-const SYNCED_BY_URL = new Map(
-  SYNCED_LIST.map((r) => [r.githubUrl.toLowerCase(), r])
-);
 const CURATED_URLS = new Set(
-  CURATED_PROJECTS.map((p) => p.githubUrl.toLowerCase())
+  CURATED_PROJECTS.flatMap((p) => (p.githubUrl ? [p.githubUrl.toLowerCase()] : []))
 );
+const CURATED_SLUGS = new Set(CURATED_PROJECTS.map((p) => p.slug));
 
-const AUTO_DISCOVERED_PROJECTS: ProjectItem[] = SYNCED_LIST.filter(
-  (r) => !CURATED_URLS.has(r.githubUrl.toLowerCase())
-).map((r) => ({
-  slug: r.slug,
-  name: r.name,
-  eyebrow: `${r.language.toUpperCase()} / GITHUB SYNC`,
-  category: r.category,
-  shortDesc: r.shortDesc,
-  longDesc: `${r.shortDesc} Automatically synced from github.com/thegamma47/${r.repoName}.`,
-  highlights: [
-    `Automatically discovered and synced from ${r.githubUrl}`,
-    `Primary language: ${r.language}${r.stars ? ` · ★ ${r.stars} GitHub stars` : ""}`,
-  ],
-  stack: r.stack.length ? r.stack : [r.language],
-  githubUrl: r.githubUrl,
-  ...(r.liveUrl ? { liveUrl: r.liveUrl } : {}),
-  featured: false,
-  stars: r.stars,
-  language: r.language,
-}));
+/** New public repos found by scripts/sync-github.mjs that have no curated entry yet. */
+const AUTO_DISCOVERED_PROJECTS: ProjectItem[] = (syncedRepos as SyncedRepo[])
+  .filter(
+    (r) => !CURATED_URLS.has(r.githubUrl.toLowerCase()) && !CURATED_SLUGS.has(r.slug)
+  )
+  .map((r) => ({
+    slug: r.slug,
+    name: r.name,
+    tagline: r.shortDesc,
+    shortDesc: "",
+    highlights: [],
+    stack: r.stack.length ? r.stack : [r.language],
+    githubUrl: r.githubUrl,
+    ...(r.liveUrl ? { liveUrl: r.liveUrl } : {}),
+    tier: "other" as const,
+    language: r.language,
+  }));
 
-export const PROJECTS: ProjectItem[] = [
-  ...CURATED_PROJECTS.map((p) => {
-    const liveMatch = SYNCED_BY_URL.get(p.githubUrl.toLowerCase());
-    if (!liveMatch) return p;
-    return {
-      ...p,
-      stars: liveMatch.stars || p.stars,
-      liveUrl: liveMatch.liveUrl || p.liveUrl,
-    };
-  }),
-  ...AUTO_DISCOVERED_PROJECTS,
-];
+export const PROJECTS: ProjectItem[] = [...CURATED_PROJECTS, ...AUTO_DISCOVERED_PROJECTS];
 
 export const ARTICLES = [
   {
@@ -382,12 +362,12 @@ export const ARTICLES = [
     date: "December 2026",
     readTime: "5 min read",
     summary:
-      "How switching to ONNX embeddings, commit-SHA caching, and async worker queues let CodeSentinel audit full GitHub repositories within lean container budgets.",
+      "How small embedding batches and an ONNX runtime let CodeSentinel review full GitHub repositories inside a 512 MB container.",
     tags: ["Python", "FastAPI", "ChromaDB", "ONNX", "RAG"],
     content: [
       "Indexing an entire GitHub repository inside a containerized FastAPI service quickly hits memory limits when heavyweight transformer runtimes are loaded in-process. Early runs of CodeSentinel peaked at 815 MB of RAM during embedding generation.",
-      "By migrating embedding inference to lightweight ONNX models paired with ChromaDB and introducing commit-SHA caching, unchanged repository trees skip re-embedding completely. Combined with an async job queue, rate limits, and a daily budget guard, memory usage dropped to ~340 MB.",
-      "Testing CodeSentinel's four review lenses and verification pass across ~10 repositories even caught a real critical authentication bug inside my own EvalLab project—proving the value of grounded file-and-line citations.",
+      "Running the embedding model through ONNX instead of PyTorch and embedding in small batches brought the peak down to ~340 MB. Reports are also cached by commit SHA, so an unchanged repository never costs another LLM call, and an async job queue, rate limits and a daily budget guard keep the service predictable.",
+      "Testing CodeSentinel's four review lenses and verification pass across ~10 repositories even caught a real critical authentication bug inside my own EvalLab project, proving the value of grounded file-and-line citations.",
     ],
   },
   {
@@ -455,7 +435,7 @@ export const EXPERIENCE_TIMELINE = [
     description:
       "Undergraduate specialization in Artificial Intelligence, Deep Learning, Data Structures & Algorithms, and Applied Cryptography.",
     highlights: [
-      "Deployed two live AI applications (CodeSentinel & EvalLab) and built Mentora university RAG chatbot.",
+      "Built and deployed CodeSentinel, Hide In Hue and EvalLab, and co-built the Mentora university chatbot.",
       "Certifications: Deep Learning Specialization & Meta Frontend Developer Certificate.",
       "Prior education: Class XII UP Board (70%, Jhansi 2021) · Class X CBSE (75%, Jhansi 2019).",
     ],

@@ -1,367 +1,220 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ContactCta } from "@/components/ContactCta";
+import { ProjectLinks } from "@/components/ProjectLinks";
+import { Reveal } from "@/components/Reveal";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Cpu,
-  Download,
-  Github,
-  Layers,
-  Sparkles,
-  Terminal,
-} from "lucide-react";
-import {
-  FOCUS_AREAS,
-  KEY_METRICS,
+  EXPERIENCE_TIMELINE,
+  PROCESS,
   PROFILE,
   PROJECTS,
-  TECH_STACK,
+  SERVICES,
+  type ProjectItem,
 } from "@/data/portfolio";
-import { ProjectWidget } from "@/components/ProjectShowcaseWidgets";
 
-function FocusIcon({ icon }: { icon: string }) {
-  switch (icon) {
-    case "layers":
-      return <Layers className="h-4 w-4 text-on-surface shrink-0 mt-0.5" />;
-    case "sparkles":
-      return <Sparkles className="h-4 w-4 text-on-surface shrink-0 mt-0.5" />;
-    case "cpu":
-      return <Cpu className="h-4 w-4 text-on-surface shrink-0 mt-0.5" />;
-    default:
-      return <Terminal className="h-4 w-4 text-on-surface shrink-0 mt-0.5" />;
-  }
+/** Each spotlight project sits on its own product's colours. */
+const STAGES: Record<string, string> = {
+  "hide-in-hue": "bg-[#f2ede3] text-[#1d1a15] [--quiet:#5a5247] [--rule:#d3c9b7]",
+  "code-sentinel": "bg-[#080909] text-[#f5f5f5] [--quiet:#b0b0b8] [--rule:#333535]",
+};
+
+function Spotlight({ project, flip }: { project: ProjectItem; flip: boolean }) {
+  const [main, second] = project.images ?? [];
+  return (
+    <article className={STAGES[project.slug]}>
+      <div className="wrap grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-14">
+        <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
+          {main && (
+            <Image
+              src={main.src}
+              alt={main.alt}
+              width={main.width}
+              height={main.height}
+              className="w-full rounded-sm border border-[var(--rule)]"
+            />
+          )}
+          {second && (
+            <Image
+              src={second.src}
+              alt={second.alt}
+              width={second.width}
+              height={second.height}
+              className={`relative -mt-[12%] hidden w-[58%] rounded-sm border border-[var(--rule)] shadow-2xl sm:block ${
+                flip ? "-ml-6" : "-mr-6 ml-auto"
+              }`}
+            />
+          )}
+        </div>
+
+        <div className="lg:col-span-5">
+          <h3 className="title-2">{project.name}</h3>
+          <p className="mt-3 font-display text-2xl leading-snug font-medium">{project.tagline}</p>
+          <p className="mt-5 text-lg leading-relaxed text-[var(--quiet)]">{project.shortDesc}</p>
+          <ul className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+            {project.highlights.map((h) => (
+              <li key={h} className="py-3 leading-relaxed">
+                {h}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[var(--quiet)]">Built with {project.stack.join(", ")}.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn bg-current focus-visible:outline-current"
+            >
+              <span className={project.slug === "code-sentinel" ? "text-[#080909]" : "text-[#f2ede3]"}>
+                Try {project.name}
+              </span>
+            </a>
+            <Link href={`/projects/${project.slug}`} className="link focus-visible:outline-current">
+              How I built it
+            </Link>
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="link focus-visible:outline-current"
+            >
+              Code<span className="sr-only"> for {project.name}</span>
+            </a>
+          </div>
+          {project.liveNote && (
+            <p className="mt-4 text-sm text-[var(--quiet)]">{project.liveNote}</p>
+          )}
+        </div>
+      </div>
+    </article>
+  );
 }
 
 export default function HomePage() {
-  const featuredProjects = PROJECTS.filter((p) => p.featured);
-  const moreProjects = PROJECTS.filter((p) => !p.featured);
+  const spotlight = PROJECTS.filter((p) => p.tier === "spotlight");
+  const selected = PROJECTS.filter((p) => p.tier === "selected");
+  const jobs = EXPERIENCE_TIMELINE.filter((e) => e.role.includes("Intern"));
 
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="min-h-[82vh] flex items-center justify-center bg-surface px-4 sm:px-6 lg:px-8 py-20">
-        <div className="mx-auto max-w-3xl text-center space-y-6 animate-reveal">
-          <p className="text-label-caps text-on-surface-variant">
-            {PROFILE.roleEyebrow}
+    <>
+      <section className="wrap grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-12 lg:gap-14 lg:py-20">
+        <div className="lg:col-span-6">
+          <h1 className="title-1">I build web apps and AI tools, from idea to live site.</h1>
+          <p className="lead mt-6 max-w-xl">
+            I&apos;m {PROFILE.name}, a full-stack and AI developer in India. I design the
+            interface, write the backend, and put it online for you.
           </p>
-          <h1 className="text-display-lg text-on-surface">
-            {PROFILE.headline}
-          </h1>
-          <p className="text-body-intro text-on-surface-variant max-w-2xl mx-auto">
-            {PROFILE.intro}
-          </p>
-
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/projects"
-              className="inline-flex items-center justify-center bg-primary text-on-primary px-6 py-3.5 text-xs font-semibold tracking-[0.1em] uppercase hover:opacity-90 transition-opacity"
-            >
-              VIEW PROJECTS
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/contact" className="btn btn-main">
+              Start a project
             </Link>
-            <Link
-              href="/resume"
-              className="inline-flex items-center justify-center gap-2 border border-outline-variant px-6 py-3.5 text-xs font-semibold tracking-[0.1em] uppercase text-on-surface hover:bg-surface-container transition-colors"
-            >
-              <Download className="h-3.5 w-3.5" />
-              VIEW RESUME
-            </Link>
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors"
-            >
-              GitHub
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Key Metrics Strip */}
-      <section className="bg-surface-container-low border-y border-outline-variant/40">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {KEY_METRICS.map((metric) => (
-              <div key={metric.label} className="space-y-1.5">
-                <div className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">
-                  {metric.value}
-                </div>
-                <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-                  {metric.label}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-8 pt-6 border-t border-outline-variant/40 text-center font-mono text-xs text-on-surface-variant">
-            Currently building with Python · FastAPI · React · LangChain · ChromaDB · MongoDB
-          </p>
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section className="bg-surface py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-12 border-b border-outline-variant/40">
-            <div className="space-y-2">
-              <p className="text-label-caps text-on-surface-variant">
-                SELECTED WORK
-              </p>
-              <h2 className="text-headline-xl text-on-surface">
-                Featured Projects
-              </h2>
-              <p className="text-sm sm:text-base text-on-surface-variant max-w-xl">
-                Interactive previews of flagship systems and production tools from my GitHub repositories.
-              </p>
-            </div>
-            <Link
-              href="/projects"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.08em] uppercase text-on-surface hover:opacity-80"
-            >
-              ALL {PROJECTS.length} PROJECTS
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+            <Link href="#work" className="btn btn-line">
+              See my work
             </Link>
           </div>
-
-          <div className="divide-y divide-outline-variant/40">
-            {featuredProjects.map((project, index) => {
-              const widgetFirst = index % 2 === 0;
-              return (
-                <article
-                  key={project.slug}
-                  className="py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
-                >
-                  <div
-                    className={`lg:col-span-6 ${
-                      widgetFirst ? "lg:order-1" : "lg:order-2"
-                    }`}
-                  >
-                    {<ProjectWidget slug={project.slug} />}
-                  </div>
-
-                  <div
-                    className={`lg:col-span-6 space-y-5 ${
-                      widgetFirst ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <p className="text-label-caps text-on-surface-variant">
-                      {project.eyebrow}
-                    </p>
-                    <h3 className="text-headline-lg text-on-surface">
-                      {project.name}
-                    </h3>
-                    <p className="text-base text-on-surface-variant leading-relaxed">
-                      {project.shortDesc}
-                    </p>
-
-                    <ul className="space-y-2.5 border-l border-outline-variant pl-4 text-sm text-on-surface-variant">
-                      {project.highlights.map((item) => (
-                        <li key={item} className="leading-relaxed">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="border border-outline-variant/60 bg-surface-container-low px-2.5 py-1 font-mono text-[11px] text-on-surface-variant"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-2 flex flex-wrap items-center gap-3">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        className="inline-flex items-center justify-center border border-outline-variant px-5 py-2.5 text-xs font-semibold tracking-[0.08em] uppercase text-on-surface hover:bg-surface-container transition-colors"
-                      >
-                        VIEW DETAILS
-                      </Link>
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 bg-primary text-on-primary px-4 py-2.5 text-xs font-semibold tracking-[0.08em] uppercase hover:opacity-90 transition-opacity"
-                        >
-                          Live Demo
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${project.name} GitHub repository`}
-                        className="inline-flex h-9 w-9 items-center justify-center border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
-                      >
-                        <Github className="h-4 w-4" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Complete GitHub Catalog Strip */}
-          <div className="mt-8 pt-12 border-t border-outline-variant/40">
-            <div className="flex items-center justify-between gap-4 mb-6">
-              <div>
-                <p className="text-label-caps text-on-surface-variant">
-                  MORE FROM GITHUB
-                </p>
-                <h3 className="text-xl font-medium text-on-surface mt-1">
-                  Additional Repositories &amp; Tools ({moreProjects.length})
-                </h3>
-              </div>
-              <Link
-                href="/open-source"
-                className="font-mono text-xs text-on-surface-variant hover:text-on-surface"
-              >
-                Open Source Index →
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {moreProjects.map((repo) => (
-                <div
-                  key={repo.slug}
-                  className="border border-outline-variant/50 bg-surface-container-low p-5 flex flex-col justify-between gap-4 hover:border-outline-variant transition-colors"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-on-surface-variant">
-                        {repo.language}
-                      </span>
-                      {repo.stars ? (
-                        <span className="font-mono text-[10px] text-amber-300">
-                          ★ {repo.stars}
-                        </span>
-                      ) : null}
-                    </div>
-                    <h4 className="font-display text-base font-semibold text-on-surface">
-                      {repo.name}
-                    </h4>
-                    <p className="text-xs text-on-surface-variant leading-relaxed line-clamp-3">
-                      {repo.shortDesc}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between pt-2 border-t border-outline-variant/30 text-xs">
-                    <a
-                      href={repo.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-on-surface-variant hover:text-on-surface"
-                    >
-                      <Github className="h-3.5 w-3.5" />
-                      Source
-                    </a>
-                    {repo.liveUrl ? (
-                      <a
-                        href={repo.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-emerald-400 hover:underline"
-                      >
-                        Live <ArrowUpRight className="h-3 w-3" />
-                      </a>
-                    ) : (
-                      <Link
-                        href={`/projects/${repo.slug}`}
-                        className="font-mono text-on-surface-variant hover:text-on-surface"
-                      >
-                        Details →
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <p className="mt-6 text-on-surface-variant">{PROFILE.availability}.</p>
+        </div>
+        <div className="lg:col-span-6">
+          <Reveal />
         </div>
       </section>
 
-      {/* Technical Stack & Focus Areas */}
-      <section className="bg-surface-container-low border-y border-outline-variant/40 py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-label-caps text-on-surface-variant">
-              TECHNICAL STACK
-            </p>
-            <h2 className="text-headline-lg text-on-surface">
-              Languages, Frameworks &amp; Tools
-            </h2>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {TECH_STACK.map((item) => (
-                <span
-                  key={item}
-                  className="border border-outline-variant/70 bg-surface px-3.5 py-2 font-mono text-xs text-on-surface"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 space-y-5">
-            <p className="text-label-caps text-on-surface-variant">
-              FOCUS AREAS
-            </p>
-            <h2 className="text-headline-lg text-on-surface">
-              What I Work On
-            </h2>
-            <div className="space-y-4 pt-2">
-              {FOCUS_AREAS.map((area) => (
-                <div
-                  key={area.title}
-                  className="flex items-start gap-3.5 border border-outline-variant/50 bg-surface p-4"
-                >
-                  <FocusIcon icon={area.icon} />
-                  <div>
-                    <h3 className="text-sm font-semibold text-on-surface">
-                      {area.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-on-surface-variant mt-1 leading-relaxed">
-                      {area.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="bg-surface py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <h2 className="text-headline-xl text-on-surface">
-            Looking for an AI or Full-Stack Engineer?
+      <section id="work" aria-labelledby="work-title">
+        <div className="wrap pt-10 pb-10 sm:pt-14">
+          <h2 id="work-title" className="title-2 max-w-3xl">
+            Two products I designed, built and put online
           </h2>
-          <p className="text-base text-on-surface-variant max-w-xl mx-auto">
-            Python · FastAPI · React · Node.js · RAG · LLM Evaluation. Seeking
-            entry-level AI Engineer and full-stack software engineering roles.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center justify-center bg-primary text-on-primary px-6 py-3.5 text-xs font-semibold tracking-[0.1em] uppercase hover:opacity-90 transition-opacity"
+        </div>
+        {spotlight.map((p, i) => (
+          <Spotlight key={p.slug} project={p} flip={i % 2 === 1} />
+        ))}
+      </section>
+
+      <section id="services" className="wrap py-20 sm:py-28">
+        <h2 className="title-2">What I can do for you</h2>
+        <div className="mt-10 border-t border-outline-variant">
+          {SERVICES.map((s) => (
+            <div
+              key={s.title}
+              className="grid gap-x-10 gap-y-3 border-b border-outline-variant py-7 md:grid-cols-12"
             >
-              EMAIL ME
-            </a>
-            <Link
-              href="/resume"
-              className="inline-flex items-center justify-center border border-outline-variant px-6 py-3.5 text-xs font-semibold tracking-[0.1em] uppercase text-on-surface hover:bg-surface-container transition-colors"
-            >
-              VIEW RESUME
-            </Link>
-          </div>
+              <h3 className="title-3 md:col-span-4">{s.title}</h3>
+              <p className="leading-relaxed text-on-surface-variant md:col-span-5">{s.description}</p>
+              <p className="md:col-span-3 md:text-right">
+                <span className="text-on-surface-variant">Example: </span>
+                <Link href={`/projects/${s.proof.slug}`} className="link">
+                  {s.proof.label}
+                </Link>
+              </p>
+            </div>
+          ))}
         </div>
       </section>
-    </div>
+
+      <section className="bg-surface-container-low py-20 sm:py-24">
+        <div className="wrap">
+          <h2 className="title-2">How we&apos;d work together</h2>
+          <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((step, i) => (
+              <li key={step.title}>
+                <span className="font-display text-4xl font-semibold text-primary" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 className="title-3 mt-3">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-on-surface-variant">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="wrap py-20 sm:py-28">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="title-2">More projects</h2>
+          <Link href="/projects" className="link">
+            See all projects
+          </Link>
+        </div>
+        <ul className="mt-10 grid gap-x-14 gap-y-12 md:grid-cols-2">
+          {selected.map((p) => (
+            <li key={p.slug}>
+              <h3 className="title-3">{p.name}</h3>
+              <p className="mt-1 text-lg">{p.tagline}</p>
+              <p className="mt-3 leading-relaxed text-on-surface-variant">{p.shortDesc}</p>
+              <div className="mt-4">
+                <ProjectLinks project={p} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-t border-outline-variant py-20 sm:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="title-2">Where I&apos;ve worked</h2>
+            <Link href="/resume" className="link mt-5 inline-block">
+              View my resume
+            </Link>
+          </div>
+          <ul className="space-y-10 lg:col-span-8">
+            {jobs.map((job) => (
+              <li key={job.organization}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="title-3">{job.organization}</h3>
+                  <p className="text-on-surface-variant">{job.period}</p>
+                </div>
+                <p className="mt-1">{job.role}</p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-on-surface-variant">
+                  {job.highlights[0]}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <ContactCta />
+    </>
   );
 }
