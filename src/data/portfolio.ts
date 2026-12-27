@@ -230,8 +230,8 @@ const CURATED_PROJECTS: ProjectItem[] = [
       "Adds up price, electricity, repairs, financing and resale value for things like phones, appliances and vehicles, built for the Indian market.",
     highlights: [
       "Compares ownership over 1, 2, 3 and 5 years, with charts and buy-versus-rent",
-      "Shareable read-only reports, PDF and CSV export",
-      "Tracks real expenses against the prediction after you buy",
+      "Separate calculators for resale value, electricity and cost per use",
+      "Exports the full cost breakdown as PDF or CSV, with no account needed",
     ],
     stack: ["TypeScript", "React", "Node.js", "MongoDB", "Recharts"],
     githubUrl: "https://github.com/thegamma47/beforeyoubuy",
